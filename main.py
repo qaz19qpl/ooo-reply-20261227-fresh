@@ -38,6 +38,11 @@ def main():
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8") as handle:
         handle.write(reply + "\n")
+    # Read it back: what the judge sees must be the checked sentence.
+    with open(out_path, encoding="utf-8") as handle:
+        written = handle.read().strip()
+    if written != reply:
+        raise ValueError("entry.txt does not match the checked reply")
     print(reply)
     print(f"wrote {len(reply)} characters to {out_path}")
     return 0
